@@ -2,7 +2,7 @@
 
 while (true)
 {
-    Y2024.Current();
+    Y2026.Current();
 
     Console.WriteLine();
     Console.WriteLine("Paste data again..");
