@@ -12,11 +12,11 @@ internal static class Data
 
     private static readonly HttpClient _httpClient = new();
 
-    public static Stream Read(int day)
+    public static Stream Read(int year, int day)
     {
-        using var requestMessage = new HttpRequestMessage(HttpMethod.Get, $"https://adventofcode.com/2024/day/{day}/input");
+        using var requestMessage = new HttpRequestMessage(HttpMethod.Get, $"https://adventofcode.com/{year}/day/{day}/input");
 
-        requestMessage.Headers.Add("Cookie", AoCCookie.Value);
+        requestMessage.Headers.Add("Cookie", $"session={AoCCookie.Value}");
 
         var response = _httpClient.SendAsync(requestMessage).Result; // yup
 

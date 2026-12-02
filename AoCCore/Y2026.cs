@@ -49,9 +49,55 @@ internal class Y2026
         Console.WriteLine(product);
     }
 
-    public static void Current() // Day02A()
+    public static void Day02A()
     {
-        var total = 0L;
+        var input = Read.Line();
+        int total = 0;
+
+        string indexes = "roygbv";
+
+        var current = 0;
+        foreach (var c in input)
+        {
+            var next = indexes.IndexOf(c) - current;
+            if (next <= 0)
+                next += 6;
+
+            current = indexes.IndexOf(c);
+            total += next;
+        }
+
+        Console.WriteLine(total);
+    }
+
+    public static void Day02B()
+    {
+        var input = Read.Line();
+        int total = 0;
+
+        string indexes = "roygbv";
+
+        string newInput = new string(input.OrderByDescending("oygbvr".IndexOf).ToArray());
+
+        var current = 0;
+        foreach (var c in newInput)
+        {
+            var next = indexes.IndexOf(c) - current;
+            if (next <= 0)
+                next += 6;
+
+            current = indexes.IndexOf(c);
+            total += next;
+        }
+
+        Console.WriteLine(total);
+    }
+
+    public static void Current() // Day03A()
+    {
+        var input = Read.Line();
+        int total = 0;
+
 
         Console.WriteLine(total);
     }

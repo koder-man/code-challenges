@@ -65,6 +65,16 @@ public static class Extensions
 
     public static long Long(this string input) => input.As<long>();
 
+    public static int Product(this IEnumerable<int> values)
+    {
+        return values.Aggregate(1, (a, b) => a * b);
+    }
+
+    public static long ProductLong(this IEnumerable<long> values)
+    {
+        return values.Aggregate(1L, (a, b) => a * b);
+    }
+
     public static string Join(this IEnumerable<string> input, string separator = ",") => string.Join(separator, input);
 
     public static MatchCollection Matches(this string input, [StringSyntax("Regex")] string pattern)

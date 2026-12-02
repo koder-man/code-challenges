@@ -5,8 +5,8 @@ namespace AoCCore;
 
 internal static class Read
 {
+    public static int Year = DateTime.Today.Year;
     public static int Day = DateTime.Today.Day;
-    public static string SubSample = string.Empty;
 
     private static IEnumerator<string> enumerator = new ConsoleEnumerator();
 
@@ -19,12 +19,12 @@ internal static class Read
             {
                 if (enumerator.Current == "o")
                 {
-                    enumerator = new StreamEnumerator(Data.Read(Day));
+                    enumerator = new StreamEnumerator(Data.Read(Year, Day));
                     return Line();
                 }
-                if (enumerator.Current == "s")
+                if (enumerator.Current.StartsWith("s") && enumerator.Current.Length <= 4) // ish
                 {
-                    enumerator = new StreamEnumerator(File.OpenRead($"SampleData/Day{Day:D2}{SubSample}.txt"));
+                    enumerator = new StreamEnumerator(File.OpenRead($"SampleData/{Year}/Day{Day:D2}{enumerator.Current[1..]}.txt"));
                     return Line();
                 }
             }
